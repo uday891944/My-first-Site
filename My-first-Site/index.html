@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome</title>
+
+  <style>
+    /* ---------- Colors (change these to restyle the page) ---------- */
+    :root {
+      --background: #1c1b2e;   /* deep indigo */
+      --text: #eceaf5;         /* soft off-white */
+      --muted: #a9a6c2;        /* dimmer text for the intro line */
+      --accent: #8fb8ff;       /* button and message color */
+      --accent-dark: #14243f;  /* text on the button */
+    }
+
+    /* ---------- Page layout ---------- */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;      /* center vertically */
+      justify-content: center;  /* center horizontally */
+      padding: 24px;
+      background-color: var(--background);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 36rem;
+      text-align: center;
+    }
+
+    /* ---------- Text ---------- */
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.2rem, 7vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .about {
+      margin: 0 0 32px;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Button ---------- */
+    button {
+      padding: 12px 28px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background-color: var(--accent);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* Visible outline for keyboard users (press Tab to see it) */
+    button:focus-visible {
+      outline: 3px solid var(--text);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Message shown after clicking ---------- */
+    #message {
+      min-height: 1.6em;        /* reserves space so the page doesn't jump */
+      margin: 24px 0 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    /* Respect people who prefer less motion */
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Welcome to my page</h1>
+
+    <!-- Replace this sentence with a line about yourself -->
+    <p class="about">Hi, I'm Alex. I'm learning to build websites, and this is my first page.</p>
+
+    <button id="greet-button" type="button">Say hello</button>
+
+    <!-- The message appears here. aria-live lets screen readers announce it -->
+    <p id="message" aria-live="polite"></p>
+  </main>
+
+  <script>
+    // 1. Find the button and the message area on the page
+    const button = document.getElementById("greet-button");
+    const message = document.getElementById("message");
+
+    // 2. When the button is clicked, show a message
+    button.addEventListener("click", function () {
+      message.textContent = "Hello! Thanks for stopping by.";
+    });
+  </script>
+</body>
+</html>
